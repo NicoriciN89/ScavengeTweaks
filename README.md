@@ -1,71 +1,49 @@
 # Scavenge Tweaks
 
-A MelonLoader mod for **The Long Dark** that lets you control how long it takes to break down furniture and other destructible objects.
+A MelonLoader mod for The Long Dark that lets you choose how long it takes to break down furniture, crates, branches and everything else that can be broken down.
 
-## Features
+[Nexus Mods page](https://www.nexusmods.com/thelongdark/mods/87)
 
-- Adjust breakdown time for **37 objects** across two categories
-- Settings saved automatically and persist between sessions
-- Supports **18 languages**: English, Russian, German, French, Spanish, Portuguese (BR), Italian, Dutch, Polish, Turkish, Chinese (Simplified), Chinese (Traditional), Korean, Japanese, Ukrainian, Swedish, Norwegian, Finnish
+## Settings
 
-## Supported Objects
+Options → Mod Settings → Scavenge Tweaks
 
-### Wooden Objects
-| Object | Vanilla Time |
-|--------|-------------|
-| Wooden Crate (Large) | 1h 30min |
-| Wooden Crate (Small) | 1h |
-| Wooden Box | 15min |
-| Wooden Crates (Stacked) | 1h |
-| Cardboard Box | 16min |
-| Wood Planks | 1h |
-| Board | 22min |
-| Boards (Small pile) | 1h 30min |
-| Boards (Large pile) | 2h |
-| Wooden Shelf | 1h 30min |
-| Wooden Shelf (Large) | 2h |
-| Large Shelf | 2h |
-| Bedroom Shelf | 1h 30min |
-| Wooden Table | 1h 30min |
-| Dining Table | 1h 30min |
-| Dining Table (Alt) | 1h 30min |
-| Coffee Table | 38min |
-| End Table | 38min |
-| End Table (Alt) | 38min |
-| Wooden Chair | 45min |
-| Cushioned Chair (Large) | 1h 30min |
-| Cushioned Chair | 45min |
-| Cushioned Armchair | 45min |
-| Bench | 1h |
-| Small Bench | 15min |
-| Cushioned Bench | 2h 30min |
-| Cushioned Bench (Large) | 3h |
-| Hand Truck | 1h 30min |
-| Workbench | 4h |
+![Settings with separate groups](images/settings.png)
 
-### Metal Objects
-| Object | Vanilla Time |
-|--------|-------------|
-| Floor Lamp | 45min |
-| Table Lamp | 15min |
-| Broken Bed Frame | 3h |
-| Metal Shelf (Small) | 1h 30min |
-| Metal Shelf (Large) | 3h |
-| Metal Counter (Small) | 3h |
-| Metal Counter (Large) | 3h |
-| Broken Metal Door | 45min |
+- **All objects**: 0-200% of the vanilla time (50% by default, twice as fast). Big things still take longer than small ones. At 0% everything takes about a minute.
+- **Set each group separately** (off by default): replaces that slider with one for each group.
+
+| Group | What is in it | Vanilla time |
+|---|---|---|
+| Crates and boxes | Wooden crates, cardboard boxes, barrels | 12 min - 1.5 h |
+| Boards and pallets | Planks, pallets, pallet piles | 12 min - 4 h |
+| Furniture | Chairs, tables, shelves, benches, workbenches, other wooden things | 10 min - 6.25 h |
+| Metal objects | Metal shelves, lockers, chairs, lamps, hand trucks, buckets, pans | 15 min - 3 h |
+| Curtains and cloth | Curtains, towels, pillows, old bedrolls | 6 - 45 min |
+| Branches and bushes | Fallen limbs, branches, dead bushes | 10 min - 2 h |
+
+Vanilla times are without a tool bonus: a hatchet and other tools shorten them as usual. Changes apply the next time you open the breakdown screen.
+
+Moving corpses and removing decorations is not changed.
+
+The menu follows the game's language; all languages of the game are supported.
 
 ## Requirements
+- The Long Dark (checked on 2.61)
+- [MelonLoader](https://melonwiki.xyz/) 0.7+
+- Optional: [ModSettings](https://github.com/DigitalzombieTLD/ModSettings) 2.2+ for the in-game menu. Without it, edit `Mods/ScavengeTweaks.json` (made on the first start) and restart the game.
 
-- [MelonLoader](https://github.com/LavaGang/MelonLoader) v0.6.1+
-- [ModSettings](https://www.nexusmods.com/thelongdark/mods/111) by ds5678
+## Install
+Extract the zip into the game folder, so that `ScavengeTweaks.dll` ends up in `Mods`.
 
-## Installation
+## Build from source
+Install MelonLoader and ModSettings into the game and start it once, then:
 
-1. Install MelonLoader and ModSettings
-2. Copy `ScavengeTweaks.dll` into your `Mods/` folder
-3. Launch the game — settings appear under **Options → Mods → Scavenge Tweaks**
+```
+dotnet build -c Release -p:GameDir="path to The Long Dark"
+```
+
+The DLL is copied to the game's `Mods` folder. `.\pack-release.ps1` makes the release zip in `dist`.
 
 ## License
-
 MIT
